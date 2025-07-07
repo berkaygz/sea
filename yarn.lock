@@ -4307,6 +4307,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@prisma/config@npm:6.11.1":
+  version: 6.11.1
+  resolution: "@prisma/config@npm:6.11.1"
+  dependencies:
+    jiti: 2.4.2
+  checksum: f3c7fe505e2affd4193509ce5be0a73c6ce84b20749b636433555714586c030e83e22a3bfd8cea07d23f0df7e953c24c15bf6f3eacc0a3e719b36f685b7f2c57
+  languageName: node
+  linkType: hard
+
+"@prisma/debug@npm:6.11.1":
+  version: 6.11.1
+  resolution: "@prisma/debug@npm:6.11.1"
+  checksum: 8e929b0c25254565f0eff593a5f85701f85cd7116e1941b4437055e772921ae5972d3c9b19dc3e6a5c4919b4328f7eac1a48f1aa71b83b5b2fef72dd54b44be1
+  languageName: node
+  linkType: hard
+
 "@prisma/engines-version@npm:4.16.1-1.4bc8b6e1b66cb932731fb1bdbbc550d1e010de81":
   version: 4.16.1-1.4bc8b6e1b66cb932731fb1bdbbc550d1e010de81
   resolution: "@prisma/engines-version@npm:4.16.1-1.4bc8b6e1b66cb932731fb1bdbbc550d1e010de81"
@@ -4314,10 +4330,42 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@prisma/engines@npm:4.16.2":
-  version: 4.16.2
-  resolution: "@prisma/engines@npm:4.16.2"
-  checksum: f423e6092c3e558cd089a68ae87459fba7fd390c433df087342b3269c3b04163965b50845150dfe47d01f811781bfff89d5ae81c95ca603c59359ab69ebd810f
+"@prisma/engines-version@npm:6.11.1-1.f40f79ec31188888a2e33acda0ecc8fd10a853a9":
+  version: 6.11.1-1.f40f79ec31188888a2e33acda0ecc8fd10a853a9
+  resolution: "@prisma/engines-version@npm:6.11.1-1.f40f79ec31188888a2e33acda0ecc8fd10a853a9"
+  checksum: 38c96d7b28ecccfd30dfaa056727683a74c1cda67da991bba0de3991bd88475aa0c8247b015250c654c9fddddaab057d08b707cc321214a41c0e46ca20f99cb2
+  languageName: node
+  linkType: hard
+
+"@prisma/engines@npm:6.11.1":
+  version: 6.11.1
+  resolution: "@prisma/engines@npm:6.11.1"
+  dependencies:
+    "@prisma/debug": 6.11.1
+    "@prisma/engines-version": 6.11.1-1.f40f79ec31188888a2e33acda0ecc8fd10a853a9
+    "@prisma/fetch-engine": 6.11.1
+    "@prisma/get-platform": 6.11.1
+  checksum: 3e5e425dd02126dbd57004f10981ffc76ddded43f61a487869bd511e2150a290d1082d97c7bbd37bf234f2f75b59c2041540e8f80227c9f640305a4625d83301
+  languageName: node
+  linkType: hard
+
+"@prisma/fetch-engine@npm:6.11.1":
+  version: 6.11.1
+  resolution: "@prisma/fetch-engine@npm:6.11.1"
+  dependencies:
+    "@prisma/debug": 6.11.1
+    "@prisma/engines-version": 6.11.1-1.f40f79ec31188888a2e33acda0ecc8fd10a853a9
+    "@prisma/get-platform": 6.11.1
+  checksum: 771c98a49b6718ead6be93f94086effeae2e8500cccbc38ce55b23795314ab8a3a185681c7862cab314171bc23c7aecc9ad1734979255361f6d472e4415762f7
+  languageName: node
+  linkType: hard
+
+"@prisma/get-platform@npm:6.11.1":
+  version: 6.11.1
+  resolution: "@prisma/get-platform@npm:6.11.1"
+  dependencies:
+    "@prisma/debug": 6.11.1
+  checksum: 8b9708b34a95702f69f027a5792bc45b62fbd5d5392a9e2a5c8babb0245f13a9290f8d6425c569ef96773e645e4318b3f99a5b1c850afade38371e2680eb4f6e
   languageName: node
   linkType: hard
 
@@ -5263,7 +5311,7 @@ __metadata:
     morgan: ^1.10.0
     node-cron: ^3.0.2
     oauth: ^0.10.0
-    prisma: ^4.16.0
+    prisma: ^6.11.1
     rate-limiter-flexible: ^5.0.3
     redis: ^4.6.8
     svix: ^1.14.0
@@ -20537,6 +20585,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"jiti@npm:2.4.2":
+  version: 2.4.2
+  resolution: "jiti@npm:2.4.2"
+  bin:
+    jiti: lib/jiti-cli.mjs
+  checksum: c6c30c7b6b293e9f26addfb332b63d964a9f143cdd2cf5e946dbe5143db89f7c1b50ad9223b77fb1f6ddb0b9c5ecef995fea024ecf7d2861d285d779cde66e1e
+  languageName: node
+  linkType: hard
+
 "jiti@npm:^1.21.0":
   version: 1.21.6
   resolution: "jiti@npm:1.21.6"
@@ -24641,15 +24698,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prisma@npm:^4.16.0":
-  version: 4.16.2
-  resolution: "prisma@npm:4.16.2"
+"prisma@npm:^6.11.1":
+  version: 6.11.1
+  resolution: "prisma@npm:6.11.1"
   dependencies:
-    "@prisma/engines": 4.16.2
+    "@prisma/config": 6.11.1
+    "@prisma/engines": 6.11.1
+  peerDependencies:
+    typescript: ">=5.1.0"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
   bin:
     prisma: build/index.js
-    prisma2: build/index.js
-  checksum: 1d0ed616abd7f8de22441e333b976705f1cb05abcb206965df3fc6a7ea03911ef467dd484a4bc51fdc6cff72dd9857b9852be5f232967a444af0a98c49bfdb76
+  checksum: 2790c266f36c9921c20918be5933dc07216cfc46e09a2d85f1ab0d2bb77cd68ce0ba0fea5c8a333f546e9d33fd127a5b5407cbadb07e075a84a4fc58f4e9113c
   languageName: node
   linkType: hard
 
